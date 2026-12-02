@@ -258,17 +258,17 @@ export default function InboxPage() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-end justify-between gap-4">
-        <h1 className="text-lg font-semibold text-foreground">Inbox</h1>
-        {accounts.length > 1 && (
+      {/* The page title lives in the top bar; a second h1 here would duplicate it. */}
+      {accounts.length > 1 && (
+        <div className="flex items-end justify-end gap-4">
           <AccountSelect
             accounts={accounts}
             value={selectedAccountId}
             onChange={setSelectedAccountId}
             includeAll={false}
           />
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="grid h-[calc(100dvh-11rem)] grid-cols-1 overflow-hidden rounded border border-border sm:grid-cols-[300px_1fr]">
         {/* Conversation list. On mobile it takes the full pane and is hidden
